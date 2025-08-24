@@ -2,13 +2,10 @@ import React, { useRef, useEffect } from 'react';
 import Link from 'next/link';
 import * as THREE from 'three';
 
-// NOTE: This is a placeholder for your custom StarryText component.
-// You will need to create and export this component in `../components/StarryText.js`.
 const StarryText = ({ text }) => {
   return <h1 className="starry-text">{text}</h1>;
 };
 
-// Function to generate a procedural moon texture
 const createMoonTexture = () => {
   const size = 1024;
   const canvas = document.createElement('canvas');
@@ -16,11 +13,9 @@ const createMoonTexture = () => {
   canvas.height = size;
   const ctx = canvas.getContext('2d');
   
-  // Fill with a base gray color
   ctx.fillStyle = '#b0b0b0';
   ctx.fillRect(0, 0, size, size);
   
-  // Draw random circles to simulate craters
   for (let i = 0; i < 200; i++) {
     const x = Math.random() * size;
     const y = Math.random() * size;
@@ -32,7 +27,6 @@ const createMoonTexture = () => {
     ctx.fill();
   }
 
-  // Add some larger, darker splotches (maria)
   for (let i = 0; i < 15; i++) {
     const x = Math.random() * size;
     const y = Math.random() * size;
@@ -52,7 +46,6 @@ export default function Stars() {
   const moonContainerRef = useRef(null);
   const animationFrameId = useRef(null);
 
-  // Use a separate useEffect for the 2D canvas stars
   useEffect(() => {
     if (typeof window === 'undefined') return;
 
@@ -126,13 +119,11 @@ export default function Stars() {
     };
   }, []);
 
-  // Use a separate useEffect for the 3D Three.js moon
   useEffect(() => {
     if (typeof window === 'undefined' || !moonContainerRef.current) return;
 
     const container = moonContainerRef.current;
     
-    // SCENE, CAMERA, RENDERER
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -140,7 +131,6 @@ export default function Stars() {
     renderer.setPixelRatio(window.devicePixelRatio);
     container.appendChild(renderer.domElement);
 
-    // LIGHTING
     const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
     scene.add(ambientLight);
 
@@ -148,9 +138,9 @@ export default function Stars() {
     directionalLight.position.set(5, 5, 5);
     scene.add(directionalLight);
 
-    // MOON MODEL with procedural texture
     const moonTexture = createMoonTexture();
-    const moonGeometry = new THREE.SphereGeometry(2.5, 64, 64);
+    const isMobile = window.innerWidth <= 768;
+    const moonGeometry = new THREE.SphereGeometry(isMobile ? 0.9 : 2.5, 64, 64); // 🔧 Changed here
     const moonMaterial = new THREE.MeshStandardMaterial({
       map: moonTexture
     });
@@ -158,7 +148,6 @@ export default function Stars() {
     moon.position.set(0, 0, -5);
     scene.add(moon);
 
-    // ANIMATION
     const animate = () => {
       requestAnimationFrame(animate);
       if (moon) {
@@ -169,7 +158,6 @@ export default function Stars() {
 
     animate();
 
-    // RESPONSIVENESS
     const handleResize = () => {
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
@@ -184,7 +172,6 @@ export default function Stars() {
       }
     };
   }, []);
-
 
   return (
     <>
@@ -318,8 +305,7 @@ export default function Stars() {
           </div>
         </div>
         <div className="ahri-dialogue bottom">
-          <div className="dialogue">
-          </div>
+          <div className="dialogue"></div>
           <Link href="/gallery">
             <button className="next-btn">Next ➡️</button>
           </Link>

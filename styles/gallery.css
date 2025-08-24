@@ -49,7 +49,7 @@ body::before {
   font-size: 2rem;
   margin: 0;
   padding: 10px 15px;
-  color: red;  /* Changed to red */
+  color: red !important;  /* Changed to red */
   font-weight: 700;
   text-shadow: 1px 1px 4px rgba(204, 0, 0, 0.6); /* Slight red shadow */
   position: sticky;
@@ -115,7 +115,7 @@ body::before {
 
 .carousel-track {
   width: 200px;
-  height: 300px;
+  height: 250px;
   position: relative;
   transform-style: preserve-3d;
   transform-origin: center center;
@@ -125,7 +125,7 @@ body::before {
 .carousel-item {
   position: absolute;
   width: 200px;
-  height: 300px;
+  height: 250px;
   left: 0;
   top: 0;
   transform-style: preserve-3d;
@@ -269,6 +269,9 @@ body::before {
 
 /* Responsive for smaller screens */
 @media (max-width: 600px) {
+  .gallery-container {
+    height: 300px;
+  }
   .carousel-track {
     width: 160px;
     height: 260px;
@@ -291,15 +294,18 @@ body::before {
     font-size: 1rem;
     max-width: 220px;
   }
+  .next-button-wrapper {
+    position: static; /* remove absolute positioning */
+    margin-top: 20px;
+    margin-bottom: 35px;
+  }
 }
 
 .next-button-wrapper {
-  width: 100%;
-  max-width: 600px;
-  display: flex;
-  justify-content: flex-end;
-  margin-top: auto; /* push to bottom */
-  margin-bottom: 10px;
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  z-index: 10;
 }
 
 
